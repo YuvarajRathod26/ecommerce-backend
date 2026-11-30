@@ -1,6 +1,8 @@
 package com.ecommerce.service;
 
 import java.util.List;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.ecommerce.dto.CustomerRequestDTO;
@@ -13,9 +15,11 @@ import com.ecommerce.repository.CustomerRepository;
 public class CustomerService {
 
 	private final CustomerRepository crepo;
+	private final PasswordEncoder passwordEncoder;
 
-	public CustomerService(CustomerRepository crepo) {
+	public CustomerService(CustomerRepository crepo, PasswordEncoder passwordEncoder) {
 		this.crepo = crepo;
+		this.passwordEncoder = passwordEncoder;
 	}
 
 	public CustomerResponseDTO saveCustomer(CustomerRequestDTO requestDTO) {
@@ -51,7 +55,7 @@ public class CustomerService {
 
 		existingCustomer.setName(requestDTO.getName());
 		existingCustomer.setEmail(requestDTO.getEmail());
-		existingCustomer.setPassword(requestDTO.getPassword());
+		existingCustomer.setPassword(passwordEncoder.encode(requestDTO.getPassword()));
 		existingCustomer.setPhone(requestDTO.getPhone());
 
 		Customer updatedCustomer = crepo.save(existingCustomer);
@@ -77,9 +81,10 @@ public class CustomerService {
 
 		customer.setName(requestDTO.getName());
 		customer.setEmail(requestDTO.getEmail());
-		customer.setPassword(requestDTO.getPassword());
+		customer.setPassword(passwordEncoder.encode(requestDTO.getPassword()));
 		customer.setPhone(requestDTO.getPhone());
 
 		return customer;
 	}
+
 }
