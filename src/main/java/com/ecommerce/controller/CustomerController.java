@@ -2,7 +2,7 @@ package com.ecommerce.controller;
 
 import java.util.List;
 
-
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -24,25 +24,26 @@ import jakarta.validation.Valid;
 public class CustomerController {
 
 	private final CustomerService cservice;
+
 	public CustomerController(CustomerService cservice) {
-	    this.cservice = cservice;
+		this.cservice = cservice;
 	}
 
 	@PostMapping
 	public CustomerResponseDTO saveCustomer(@Valid @RequestBody CustomerRequestDTO requestDTO) {
-	    return cservice.saveCustomer(requestDTO);
+		return cservice.saveCustomer(requestDTO);
 	}
 
 	@GetMapping
 	public List<CustomerResponseDTO> findAllCustomers() {
 		return cservice.findAllCustomers();
 	}
-
+	@PreAuthorize("hasRole('ADMIN') or authentication.principal.customerId == #id")
 	@GetMapping("/{id}")
 	public CustomerResponseDTO getCustomerById(@PathVariable Long id) {
-	    return cservice.findCustomerById(id);
+		return cservice.findCustomerById(id);
 	}
-
+	@PreAuthorize("hasRole('ADMIN') or authentication.principal.customerId == #id")
 	@DeleteMapping("/{id}")
 	public String deleteCustomer(@PathVariable Long id) {
 
@@ -51,13 +52,12 @@ public class CustomerController {
 		return "Customer deleted successfully";
 
 	}
-
+	@PreAuthorize("hasRole('ADMIN') or authentication.principal.customerId == #id")
 	@PutMapping("/{id}")
-	public CustomerResponseDTO updateCustomer(
-	        @PathVariable Long id,
-	        @Valid @RequestBody CustomerRequestDTO requestDTO) {
+	public CustomerResponseDTO updateCustomer(@PathVariable Long id,
+			@Valid @RequestBody CustomerRequestDTO requestDTO) {
 
-	    return cservice.updateCustomer(id, requestDTO);
+		return cservice.updateCustomer(id, requestDTO);
 	}
 
 }

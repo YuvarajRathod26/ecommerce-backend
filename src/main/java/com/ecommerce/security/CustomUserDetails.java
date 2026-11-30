@@ -12,13 +12,14 @@ import com.ecommerce.entity.Customer;
 public class CustomUserDetails implements UserDetails {
 
 	private final Customer customer;
+
 	public CustomUserDetails(Customer customer) {
 		this.customer = customer;
 	}
 
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
-		return List.of(new SimpleGrantedAuthority("ROLE_USER"));
+		return List.of(new SimpleGrantedAuthority(customer.getRole().name()));
 	}
 
 	@Override
@@ -29,6 +30,9 @@ public class CustomUserDetails implements UserDetails {
 	@Override
 	public String getUsername() {
 		return customer.getEmail();
+	}
+	public Long getCustomerId() {
+	    return customer.getId();
 	}
 
 	@Override
