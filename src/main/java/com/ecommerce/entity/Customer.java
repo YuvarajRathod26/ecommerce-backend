@@ -2,6 +2,7 @@ package com.ecommerce.entity;
 
 import com.ecommerce.enums.Role;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -24,6 +25,7 @@ public class Customer {
 
     @NotBlank(message = "Email cannot be empty")
     @Email(message = "Email must be valid")
+    @Column(unique = true)
     private String email;
 
     @NotBlank(message = "Password cannot be empty")

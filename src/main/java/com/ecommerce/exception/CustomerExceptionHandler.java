@@ -53,4 +53,13 @@ public class CustomerExceptionHandler {
 
 		return new ResponseEntity<>(error, HttpStatus.FORBIDDEN);
 	}
+
+	@ExceptionHandler(DuplicateEmailException.class)
+	public ResponseEntity<ErrorResponse> handleDuplicateEmail(DuplicateEmailException ex) {
+
+		ErrorResponse error = new ErrorResponse(HttpStatus.CONFLICT.value(), HttpStatus.CONFLICT.getReasonPhrase(),
+				ex.getMessage());
+
+		return new ResponseEntity<>(error, HttpStatus.CONFLICT);
+	}
 }

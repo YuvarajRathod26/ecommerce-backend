@@ -2,13 +2,16 @@ package com.ecommerce.service;
 
 import java.util.List;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.ecommerce.dto.CustomerRequestDTO;
 import com.ecommerce.dto.CustomerResponseDTO;
 import com.ecommerce.entity.Customer;
+import com.ecommerce.enums.Role;
 import com.ecommerce.exception.CustomerNotFoundException;
+import com.ecommerce.exception.DuplicateEmailException;
 import com.ecommerce.repository.CustomerRepository;
 
 @Service
@@ -23,9 +26,18 @@ public class CustomerService {
 	}
 
 	public CustomerResponseDTO saveCustomer(CustomerRequestDTO requestDTO) {
+
+		Customer existingCustomer = crepo.findByEmail(requestDTO.getEmail());
+		if (existingCustomer != null) {
+			throw new DuplicateEmailException("Email already registered");
+		}
 		Customer customer = convertToEntity(requestDTO);
-		Customer savedCustomer = crepo.save(customer);
-		return convertToDTO(savedCustomer);
+		try {
+			Customer savedCustomer = crepo.saveAndFlush(customer);
+			return convertToDTO(savedCustomer);
+		} catch (DataIntegrityViolationException ex) {
+			throw new DuplicateEmailException("Email already registered");
+		}
 	}
 
 	public List<CustomerResponseDTO> findAllCustomers() {
@@ -50,8 +62,15 @@ public class CustomerService {
 	}
 
 	public CustomerResponseDTO updateCustomer(Long id, CustomerRequestDTO requestDTO) {
+
 		Customer existingCustomer = crepo.findById(id)
 				.orElseThrow(() -> new CustomerNotFoundException("Customer not found with id: " + id));
+
+		Customer emailCustomer = crepo.findByEmail(requestDTO.getEmail());
+
+		if (emailCustomer != null && !emailCustomer.getId().equals(id)) {
+			throw new DuplicateEmailException("Email already registered");
+		}
 
 		existingCustomer.setName(requestDTO.getName());
 		existingCustomer.setEmail(requestDTO.getEmail());
@@ -83,6 +102,7 @@ public class CustomerService {
 		customer.setEmail(requestDTO.getEmail());
 		customer.setPassword(passwordEncoder.encode(requestDTO.getPassword()));
 		customer.setPhone(requestDTO.getPhone());
+		customer.setRole(Role.ROLE_USER);
 
 		return customer;
 	}
