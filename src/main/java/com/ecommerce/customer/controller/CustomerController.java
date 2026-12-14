@@ -1,4 +1,4 @@
-package com.ecommerce.controller;
+package com.ecommerce.customer.controller;
 
 import java.util.List;
 
@@ -14,9 +14,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.ecommerce.dto.CustomerRequestDTO;
-import com.ecommerce.dto.CustomerResponseDTO;
-import com.ecommerce.service.CustomerService;
+import com.ecommerce.customer.dto.CustomerRequestDTO;
+import com.ecommerce.customer.dto.CustomerResponseDTO;
+import com.ecommerce.customer.service.CustomerService;
 
 import jakarta.validation.Valid;
 

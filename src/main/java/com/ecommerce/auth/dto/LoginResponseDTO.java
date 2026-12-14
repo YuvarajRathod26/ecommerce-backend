@@ -1,4 +1,4 @@
-package com.ecommerce.dto;
+package com.ecommerce.auth.dto;
 
 public class LoginResponseDTO {
 

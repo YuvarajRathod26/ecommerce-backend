@@ -1,4 +1,4 @@
-package com.ecommerce.exception;
+package com.ecommerce.customer.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;

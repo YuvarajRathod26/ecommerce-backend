@@ -1,4 +1,4 @@
-package com.ecommerce.controller;
+package com.ecommerce.auth.controller;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -6,9 +6,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.ecommerce.dto.LoginRequestDTO;
-import com.ecommerce.dto.LoginResponseDTO;
-import com.ecommerce.service.AuthService;
+import com.ecommerce.auth.dto.LoginRequestDTO;
+import com.ecommerce.auth.dto.LoginResponseDTO;
+import com.ecommerce.auth.service.AuthService;
 
 import jakarta.validation.Valid;
 

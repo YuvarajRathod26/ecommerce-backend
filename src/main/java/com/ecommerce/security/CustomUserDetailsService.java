@@ -5,8 +5,8 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import com.ecommerce.entity.Customer;
-import com.ecommerce.repository.CustomerRepository;
+import com.ecommerce.customer.entity.Customer;
+import com.ecommerce.customer.repository.CustomerRepository;
 
 @Service
 public class CustomUserDetailsService implements UserDetailsService {

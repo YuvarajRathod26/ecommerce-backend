@@ -1,4 +1,4 @@
-package com.ecommerce.enums;
+package com.ecommerce.customer.entity;
 
 public enum Role {
     ROLE_USER,

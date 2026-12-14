@@ -1,6 +1,4 @@
-package com.ecommerce.entity;
-
-import com.ecommerce.enums.Role;
+package com.ecommerce.customer.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

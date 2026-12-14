@@ -1,11 +1,11 @@
-package com.ecommerce.service;
+package com.ecommerce.auth.service;
 
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Service;
 
-import com.ecommerce.dto.LoginRequestDTO;
-import com.ecommerce.dto.LoginResponseDTO;
+import com.ecommerce.auth.dto.LoginRequestDTO;
+import com.ecommerce.auth.dto.LoginResponseDTO;
 import com.ecommerce.security.JwtService;
 
 @Service

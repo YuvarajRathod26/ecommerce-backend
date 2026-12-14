@@ -11,8 +11,11 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import com.ecommerce.customer.exception.CustomerNotFoundException;
+import com.ecommerce.customer.exception.DuplicateEmailException;
+
 @RestControllerAdvice
-public class CustomerExceptionHandler {
+public class GlobalExceptionHandler {
 
 	@ExceptionHandler(CustomerNotFoundException.class)
 	public ResponseEntity<ErrorResponse> handleCustomerNotFound(CustomerNotFoundException ex) {

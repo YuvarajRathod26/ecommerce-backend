@@ -1,4 +1,4 @@
-package com.ecommerce.service;
+package com.ecommerce.customer.service;
 
 import java.util.List;
 
@@ -6,13 +6,13 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.ecommerce.dto.CustomerRequestDTO;
-import com.ecommerce.dto.CustomerResponseDTO;
-import com.ecommerce.entity.Customer;
-import com.ecommerce.enums.Role;
-import com.ecommerce.exception.CustomerNotFoundException;
-import com.ecommerce.exception.DuplicateEmailException;
-import com.ecommerce.repository.CustomerRepository;
+import com.ecommerce.customer.dto.CustomerRequestDTO;
+import com.ecommerce.customer.dto.CustomerResponseDTO;
+import com.ecommerce.customer.entity.Customer;
+import com.ecommerce.customer.entity.Role;
+import com.ecommerce.customer.exception.CustomerNotFoundException;
+import com.ecommerce.customer.exception.DuplicateEmailException;
+import com.ecommerce.customer.repository.CustomerRepository;
 
 @Service
 public class CustomerService {
